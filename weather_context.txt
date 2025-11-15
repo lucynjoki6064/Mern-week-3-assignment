@@ -1,0 +1,27 @@
+// ===========================
+// src/context/WeatherContext.jsx
+// ===========================
+import React, { createContext, useState } from 'react';
+import { getWeather } from '../api/weatherApi.js';
+
+export const WeatherContext = createContext();
+
+export function WeatherProvider({ children }) {
+  const [weatherData, setWeatherData] = useState(null);
+
+  const fetchWeather = async (city) => {
+    try {
+      const data = await getWeather(city);
+      setWeatherData(data);
+    } catch (error) {
+      console.error('Error fetching weather:', error);
+      setWeatherData(null);
+    }
+  };
+
+  return (
+    <WeatherContext.Provider value={{ weatherData, fetchWeather }}>
+      {children}
+    </WeatherContext.Provider>
+  );
+}
